@@ -2,7 +2,7 @@
 
 Data otomatis untuk https://www.vaksin.com/data/ransomware
 
-- `scripts/update.py` dijalankan GitHub Actions setiap 6 jam. Skrip ini mengambil unggahan terbaru dari [RansomLook](https://www.ransomlook.io) (CC BY 4.0), mengenali korban Indonesia, lalu menulis `docs/data/ransomware-id.json`.
+- `scripts/update.py` dijalankan GitHub Actions setiap hari (jadwal 6 jam, tetapi GitHub sering melewatkan sebagian). Skrip ini mengambil unggahan terbaru dari [RansomLook](https://www.ransomlook.io) (CC BY 4.0), mengenali korban Indonesia, lalu menulis `docs/data/ransomware-id.json`.
 - GitHub Pages menyajikan file itu di `https://alfonstan.github.io/vaksin-ransomware-id/data/ransomware-id.json`.
 - `widget/widget.html` adalah kode yang ditempel ke widget HTML di Duda.
 
