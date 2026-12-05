@@ -241,6 +241,39 @@ def merge_dupes(victims):
     return kept
 
 
+def crosscheck_ransomware_live(victims, review, overrides, days=21):
+    """Pemeriksaan silang ke tracker kedua (ransomware.live, daftar negara ID; batas 1 permintaan/menit).
+    Entri yang belum ada di data kita TIDAK ditayangkan: hanya masuk review.json (state publik, jadi
+    tanpa alamat situs) untuk diputuskan manual lewat config/overrides.json."""
+    try:
+        req = urllib.request.Request("https://api.ransomware.live/v2/countryvictims/ID",
+                                     headers={"User-Agent": UA, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! cross-check ransomware.live dilewati: {e}", file=sys.stderr)
+        return 0
+    if not isinstance(data, list):
+        print(f"  ! cross-check ransomware.live dilewati: {str(data)[:80]}", file=sys.stderr)
+        return 0
+    lim = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
+    orgs = {v["org"] for v in victims}
+    have = {(r["group"].lower(), r["title"].lower()) for r in review}
+    n = 0
+    for x in data:
+        if not isinstance(x, dict):
+            continue
+        t, g, d = clean_title(x.get("post_title")), (x.get("group_name") or "").lower(), x.get("discovered") or ""
+        if not t or d[:10] < lim or org_key(t) in orgs or (g, t.lower()) in have:
+            continue
+        if any(rx.search(t) for rx in overrides["exclude"]):
+            continue
+        review.append({"date": d, "group": g, "title": t, "hint": "ditandai Indonesia oleh ransomware.live; belum ada di data kita"})
+        have.add((g, t.lower()))
+        n += 1
+    return n
+
+
 def vid(group, title, date):
     return hashlib.sha1(f"{group}|{title}|{date[:10]}".encode()).hexdigest()[:12]
 
@@ -335,6 +368,22 @@ def main():
         known.add((g, ct))
         added += 1
     print(f"korban Indonesia baru: {added}")
+
+    # kurasi manual (config/overrides.json "tambah"): korban yang pasti Indonesia tetapi tidak terdeteksi otomatis.
+    # Alamat situs sengaja TIDAK dipakai (aturan: hanya alamat yang diumumkan sendiri oleh pelaku).
+    for m in ov_raw.get("tambah", []):
+        g, ct = m["group"], clean_title(m["title"])
+        if (g, ct) in known:
+            continue
+        victims.append({"id": vid(g, ct, m["date"]), "date": m["date"], "group": g, "title": ct,
+                        "org": org_key(ct), "via": "kurasi", "domain": None, "domain_via": None})
+        known.add((g, ct))
+        added += 1
+        print(f"  + kurasi manual: {g} | {ct}")
+    if not args.no_fetch:
+        time.sleep(1)
+        nr = crosscheck_ransomware_live(victims, review, overrides)
+        print(f"cross-check ransomware.live: {nr} kandidat baru masuk review")
 
     # buang yang dikecualikan belakangan via overrides
     victims = [v for v in victims if not any(rx.search(v["title"]) for rx in overrides["exclude"])]

@@ -4,5 +4,20 @@
  "exclude": [
   "^Company #\\d+$"
  ],
- "_catatan_exclude": "Company #N: unggahan anonim tanpa nama organisasi (tidak bisa diverifikasi)."
+ "_catatan_exclude": "Company #N: unggahan anonim tanpa nama organisasi (tidak bisa diverifikasi).",
+ "_petunjuk_tambah": "tambah: korban yang PASTI Indonesia tapi tidak terdeteksi otomatis (kurasi manual). Isi: group, title (nama yang tampil), date (ISO UTC), sumber (catatan). Alamat situs tidak dipakai/ditayangkan.",
+ "tambah": [
+  {
+   "group": "everest",
+   "title": "Toyota Indonesia (TMMIN / UWM)",
+   "date": "2026-12-04T14:15:51Z",
+   "sumber": "Unggahan Everest 4 Des 2026 'Toyota' (tangkapan layar situs pelaku: 'Toyota (TMMIN / UWM): 1.8 TB of Internal Data, TOYOTA INDONESIA'); dilaporkan FalconFeeds. Klaim pelaku, belum terverifikasi."
+  },
+  {
+   "group": "n0n",
+   "title": "HappyFresh Group",
+   "date": "2026-11-16T17:27:20Z",
+   "sumber": "Unggahan n0n 16 Nov 2026; ditandai Indonesia oleh ransomware.live. Klaim pelaku, belum terverifikasi."
+  }
+ ]
 }

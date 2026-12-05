@@ -1,5 +1,15 @@
 [
  {
+  "id": "2625722bccea",
+  "date": "2026-12-04T14:15:51Z",
+  "group": "everest",
+  "title": "Toyota Indonesia (TMMIN / UWM)",
+  "org": "toyota indonesia",
+  "via": "kurasi",
+  "domain": null,
+  "domain_via": null
+ },
+ {
   "id": "324ce85d0c0c",
   "date": "2026-12-02T09:18:10.473019Z",
   "group": "n0n",
@@ -36,6 +46,16 @@
   "title": "Bjbsayariah",
   "org": "bjbsayariah",
   "via": "auto-deskripsi",
+  "domain": null,
+  "domain_via": null
+ },
+ {
+  "id": "b8d89822724a",
+  "date": "2026-11-16T17:27:20Z",
+  "group": "n0n",
+  "title": "HappyFresh Group",
+  "org": "happyfresh group",
+  "via": "kurasi",
   "domain": null,
   "domain_via": null
  },
