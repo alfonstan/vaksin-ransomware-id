@@ -32,6 +32,14 @@
   "1483d87b7df7": {
    "rating": "ok",
    "scanned_at": "2026-11-27"
+  },
+  "15edaa0cd505": {
+   "rating": "danger",
+   "scanned_at": "2026-12-04"
+  },
+  "2625722bccea": {
+   "rating": "danger",
+   "scanned_at": "2026-12-07"
   }
  }
 }
