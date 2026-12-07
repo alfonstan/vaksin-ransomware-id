@@ -339,7 +339,9 @@
     warn:["warn","Waspada","Terindikasi ada kelemahan yang perlu dibenahi."],
     ok:["ok","Baik","Tidak ditemukan indikasi kelemahan serius dari parameter yang diukur."],
     limited:["limited","Terbatas","Sebagian besar sistem berada di balik layanan proteksi, sehingga hanya sebagian yang dapat diukur. Tidak terlihat belum tentu aman."]};
-  var CONTACT = 'Untuk informasi detail kelemahan dan perbaikan yang harus dilakukan, silakan menghubungi <a href="mailto:info@vaksin.com">info@vaksin.com</a> atau kunjungi <a href="https://www.vaksin.com/site-intel">www.vaksin.com/site-intel</a> untuk informasi lebih lengkap.';
+  /* catatan batas penilaian per ID korban (tanpa menyebut alamat situs yang tidak diumumkan pelaku) */
+  var SCOPE_NOTE = {"2625722bccea":"Penilaian ini hanya mencakup satu situs web publik yang diperiksa Vaksincom dari luar, bukan jaringan internal atau seluruh sistem perusahaan. Penilaian ini belum tentu berkaitan dengan sistem yang diakses pada insiden tersebut."};
+  var CONTACT ='Untuk informasi detail kelemahan dan perbaikan yang harus dilakukan, silakan menghubungi <a href="mailto:info@vaksin.com">info@vaksin.com</a> atau kunjungi <a href="https://www.vaksin.com/site-intel">www.vaksin.com/site-intel</a> untuk informasi lebih lengkap.';
   var DISCLAIMER = "Status Site Intel adalah indikasi kelemahan domain institusi berdasarkan parameter pengukuran Vaksin Site Intel, untuk membantu institusi mengamankan jaringannya. Status ini bukan kepastian adanya celah, bukan penyebab serangan, dan bukan petunjuk jalan masuk ransomware ke institusi.";
   
   var host = document.getElementById("vkrw-host"), tpl = document.getElementById("vkrw-tpl");
@@ -491,6 +493,7 @@
         h+='<p><span class="vkrw-chip '+r[0]+'">'+r[1]+'</span> '+r[2]+'</p>';
         h+='<p>Diperiksa '+tgl(i.scanned_at)+', berdasarkan pengamatan pasif dari internet. <a href="/site-intel">Pelajari Vaksin Site Intel</a></p>';
         h+='<p class="vkrw-note">'+DISCLAIMER+' Laporan lengkap hanya diberikan kepada institusi yang bersangkutan.</p>';
+        if(SCOPE_NOTE[v.id]) h+='<p class="vkrw-note">'+SCOPE_NOTE[v.id]+'</p>';
         h+='<p class="vkrw-note">'+CONTACT+'</p>';
       } else {
         h+='<p>Belum diperiksa. Pemeriksaan berjalan bertahap dan dilakukan satu kali per institusi, berdasarkan pengamatan pasif dari internet.</p>';
