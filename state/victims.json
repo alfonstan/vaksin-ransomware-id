@@ -1,5 +1,15 @@
 [
  {
+  "id": "45e54c999468",
+  "date": "2026-12-11T18:16:03.754587Z",
+  "group": "interlock",
+  "title": "PT Perta Life Insurance",
+  "org": "perta life insurance",
+  "via": "auto-judul",
+  "domain": "pertalife.com",
+  "domain_via": "deskripsi"
+ },
+ {
   "id": "a95487be0ce1",
   "date": "2026-12-10T01:16:16.096702Z",
   "group": "orova",
