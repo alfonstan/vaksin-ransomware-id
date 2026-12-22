@@ -330,7 +330,7 @@ def main():
     print(f"unggahan baru dicek: {len(todo)} dari {len(groups)} grup")
 
     # 2. deskripsi per grup
-    desc = {}
+    desc, gagal = {}, set()
     for i, g in enumerate(groups, 1):
         try:
             j = http_json(f"{API}/group/{urllib.parse.quote(g)}")
@@ -338,6 +338,7 @@ def main():
             for p in plist:
                 desc[(g, p.get("post_title", ""))] = p.get("description") or ""
         except Exception as e:  # noqa: BLE001
+            gagal.add(g)
             print(f"  ! grup {g}: {e}", file=sys.stderr)
         if i % 20 == 0:
             print(f"  {i}/{len(groups)} grup")
@@ -348,6 +349,8 @@ def main():
     for p in todo:
         g, t = p["group_name"], p["post_title"]
         kind = classify(t, desc.get((g, t), ""), overrides)
+        if g in gagal and kind is None:
+            continue  # detail grup gagal diunduh: jangan ditandai "sudah dicek", coba lagi di jalan berikutnya
         seen[f"{g}|{t}"] = p["discovered"][:10]
         if kind is None:
             continue

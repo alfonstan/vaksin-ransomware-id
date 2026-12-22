@@ -8,6 +8,12 @@
  "_petunjuk_tambah": "tambah: korban yang PASTI Indonesia tapi tidak terdeteksi otomatis (kurasi manual). Isi: group, title (nama yang tampil), date (ISO UTC), sumber (catatan). Alamat situs tidak dipakai/ditayangkan.",
  "tambah": [
   {
+   "group": "sanguis",
+   "title": "PINTU FINTECH",
+   "date": "2026-12-15T23:59:08Z",
+   "sumber": "Unggahan Sanguis Des 2026 (terdeteksi 15 Des). Disetujui tayang 22 Des 2026. Klaim pelaku, belum terverifikasi."
+  },
+  {
    "group": "everest",
    "title": "Toyota Indonesia (TMMIN / UMW)",
    "date": "2026-12-04T14:15:51Z",
